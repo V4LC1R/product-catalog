@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:18
+    container_name: product-platform-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: product_catalog
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - product_platform_postgres_data:/var/lib/postgresql
+
+  redis:
+    image: redis:alpine
+    container_name: product-platform-redis
+    restart: unless-stopped
+    ports:
+      - "16379:6379"
+    volumes:
+      - product_platform_redis_data:/data
+
+  localstack:
+    container_name: product-platform-mock-aws
+    image: localstack/localstack
+    ports:
+      - '4566:4566' # LocalStack Gateway
+    environment:
+      - LOCALSTACK_AUTH_TOKEN=${LOCALSTACK_AUTH_TOKEN:?}
+      - DEBUG=${DEBUG:-0}
+      - PERSISTENCE=${PERSISTENCE:-0}
+      - GATEWAY_LISTEN=0.0.0.0:4566
+    volumes:
+      - product_platform_localstack_data:/var/lib/localstack
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./.docker/localstack/init/ready.d:/etc/localstack/init/ready.d
+
+volumes:
+  product_platform_postgres_data:
+    driver: local
+  product_platform_redis_data:
+    driver: local
+  product_platform_localstack_data:
+    driver: local
