@@ -2,9 +2,14 @@ package br.com.valcir.product_catalog.product.infra.persistence.mappers;
 
 import br.com.valcir.product_catalog.product.domain.models.Product;
 import br.com.valcir.product_catalog.product.infra.persistence.entities.ProductEntity;
+import br.com.valcir.product_catalog.shared.infra.persistence.mappers.PersistenceMapper;
+import org.springframework.stereotype.Component;
 
-public class ProductMapper {
-    public static Product toDomain(ProductEntity entity) {
+@Component
+public class ProductMapper implements PersistenceMapper<Product, ProductEntity> {
+    @Override
+    public  Product toDomain(ProductEntity entity) {
+
         return Product.restore(
                 entity.getId(),
                 entity.getBrandId(),
@@ -14,7 +19,8 @@ public class ProductMapper {
         );
     }
 
-    public static ProductEntity toEntity(Product product) {
+    @Override
+    public ProductEntity toEntity(Product product) {
         ProductEntity entity = new ProductEntity();
 
         entity.setId(product.getId());

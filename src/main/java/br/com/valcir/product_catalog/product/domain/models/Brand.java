@@ -1,5 +1,7 @@
 package br.com.valcir.product_catalog.product.domain.models;
 
+import br.com.valcir.product_catalog.product.domain.exceptions.ProductException;
+
 import java.util.UUID;
 
 public class Brand {
@@ -16,5 +18,26 @@ public class Brand {
 
     public static Brand create(String name) {
         return new Brand(null, name, true);
+    }
+
+    public static Brand restore(UUID id, String name, Boolean active ){
+
+        if (name == null || name.isBlank()) {
+            throw new ProductException("Product name is required");
+        }
+
+        return new Brand(id,  name,active);
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public Boolean getActive() {
+        return active;
     }
 }

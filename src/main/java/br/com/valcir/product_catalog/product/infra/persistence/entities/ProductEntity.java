@@ -9,7 +9,7 @@ import java.util.UUID;
 @Getter
 @Setter
 @Entity
-@Table(name="product", schema = "core")
+@Table(name="products", schema = "core")
 public class ProductEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
@@ -26,6 +26,10 @@ public class ProductEntity {
 
     @Column(name="active", nullable = false)
     private boolean active;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name="brand_id")
+    private BrandEntity brand;
 
     public ProductEntity(){}
 }

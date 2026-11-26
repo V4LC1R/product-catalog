@@ -1,6 +1,6 @@
 package br.com.valcir.product_catalog.product.presentation.controllers;
 
-import br.com.valcir.product_catalog.product.application.dtos.CreateProductDTO;
+import br.com.valcir.product_catalog.product.application.commands.CreateProductCommand;
 import br.com.valcir.product_catalog.product.application.usecases.CreateProductUseCase;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -15,7 +15,7 @@ public class ProductController {
 
     @PostMapping
     @ResponseStatus(HttpStatus.CREATED)
-    public void crete(@RequestBody @Valid CreateProductDTO dto){
+    public void crete(@RequestBody @Valid CreateProductCommand dto){
         var product = createProductUseCase.execute(dto);
 
         return;
