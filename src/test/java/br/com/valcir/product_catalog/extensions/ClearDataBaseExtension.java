@@ -38,10 +38,10 @@ public class ClearDataBaseExtension implements BeforeEachCallback, AfterEachCall
 
     private List<String> tabelas(JdbcTemplate jdbc) {
         return jdbc.queryForList("""
-            SELECT quote_ident(tablename)
-            FROM pg_tables
-            WHERE schemaname = 'public'
-              AND tablename <> 'flyway_schema_history'
-            """, String.class);
+        SELECT quote_ident(schemaname) || '.' || quote_ident(tablename)
+        FROM pg_tables
+        WHERE schemaname NOT IN ('pg_catalog', 'information_schema')
+          AND tablename <> 'flyway_schema_history'
+        """, String.class);
     }
 }

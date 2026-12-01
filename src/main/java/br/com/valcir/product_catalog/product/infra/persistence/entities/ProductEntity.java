@@ -15,9 +15,6 @@ public class ProductEntity {
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
 
-    @Column(name="brand_id", nullable = false)
-    private UUID brandId;
-
     @Column(name="name", nullable = false)
     private String name;
 

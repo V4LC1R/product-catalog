@@ -15,6 +15,7 @@ import java.util.Optional;
 @Service
 @RequiredArgsConstructor
 public class CreateProductUseCase {
+
     private final ProductRepository productRepository;
     private final BrandRepository brandRepository;
 
