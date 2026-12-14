@@ -1,4 +1,4 @@
-package br.com.valcir.product_catalog.product.domain.exceptions;
+package br.com.valcir.product_catalog.product.core.domain.exceptions;
 
 public class BrandException extends RuntimeException {
 
