@@ -1,6 +1,6 @@
-package br.com.valcir.product_catalog.product.domain.models;
+package br.com.valcir.product_catalog.product.core.domain.models;
 
-import br.com.valcir.product_catalog.product.domain.exceptions.ProductException;
+import br.com.valcir.product_catalog.product.core.domain.exceptions.BrandException;
 
 import java.util.UUID;
 
@@ -23,7 +23,7 @@ public class Brand {
     public static Brand restore(UUID id, String name, Boolean active ){
 
         if (name == null || name.isBlank()) {
-            throw new ProductException("Product name is required");
+            throw new BrandException("Product name is required");
         }
 
         return new Brand(id,  name,active);

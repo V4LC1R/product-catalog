@@ -1,6 +1,6 @@
 package br.com.valcir.product_catalog.shared.infra.persistence.adapters;
 
-import br.com.valcir.product_catalog.shared.domain.ports.BaseRepository;
+import br.com.valcir.product_catalog.shared.core.application.ports.BaseRepository;
 import br.com.valcir.product_catalog.shared.infra.persistence.mappers.PersistenceMapper;
 import org.springframework.data.jpa.repository.JpaRepository;
 

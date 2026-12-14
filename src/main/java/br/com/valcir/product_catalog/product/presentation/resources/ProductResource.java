@@ -1,8 +1,8 @@
 package br.com.valcir.product_catalog.product.presentation.resources;
 
-import br.com.valcir.product_catalog.product.application.results.ProductDetailResult;
-import br.com.valcir.product_catalog.product.domain.models.Brand;
-import br.com.valcir.product_catalog.product.domain.models.Product;
+import br.com.valcir.product_catalog.product.core.application.dto.results.ProductDetailResult;
+import br.com.valcir.product_catalog.product.core.domain.models.Brand;
+import br.com.valcir.product_catalog.product.core.domain.models.Product;
 
 import java.util.UUID;
 

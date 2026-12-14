@@ -1,7 +1,7 @@
 package br.com.valcir.product_catalog.product.infra.persistence.adapters;
 
-import br.com.valcir.product_catalog.product.domain.models.Product;
-import br.com.valcir.product_catalog.product.domain.ports.ProductRepository;
+import br.com.valcir.product_catalog.product.core.domain.models.Product;
+import br.com.valcir.product_catalog.product.core.application.ports.out.ProductRepository;
 import br.com.valcir.product_catalog.product.infra.persistence.entities.ProductEntity;
 import br.com.valcir.product_catalog.product.infra.persistence.mappers.ProductMapper;
 import br.com.valcir.product_catalog.product.infra.persistence.repositories.SpringDataBrandRepository;

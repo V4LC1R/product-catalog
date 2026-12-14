@@ -1,6 +1,6 @@
-package br.com.valcir.product_catalog.product.domain.models;
+package br.com.valcir.product_catalog.product.core.domain.models;
 
-import br.com.valcir.product_catalog.product.domain.exceptions.ProductException;
+import br.com.valcir.product_catalog.product.core.domain.exceptions.ProductException;
 
 import java.util.UUID;
 

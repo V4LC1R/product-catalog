@@ -1,6 +1,6 @@
 package br.com.valcir.product_catalog.product.infra.persistence.mappers;
 
-import br.com.valcir.product_catalog.product.domain.models.Brand;
+import br.com.valcir.product_catalog.product.core.domain.models.Brand;
 import br.com.valcir.product_catalog.product.infra.persistence.entities.BrandEntity;
 import br.com.valcir.product_catalog.shared.infra.persistence.mappers.PersistenceMapper;
 import org.springframework.stereotype.Component;

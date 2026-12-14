@@ -1,7 +1,7 @@
 package br.com.valcir.product_catalog.factories;
 
-import br.com.valcir.product_catalog.product.domain.models.Brand;
-import br.com.valcir.product_catalog.product.domain.ports.BrandRepository;
+import br.com.valcir.product_catalog.product.core.domain.models.Brand;
+import br.com.valcir.product_catalog.product.core.application.ports.out.BrandRepository;
 import lombok.RequiredArgsConstructor;
 import net.datafaker.Faker;
 import org.springframework.stereotype.Component;

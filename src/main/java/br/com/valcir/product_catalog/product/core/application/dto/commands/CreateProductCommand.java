@@ -1,4 +1,4 @@
-package br.com.valcir.product_catalog.product.application.commands;
+package br.com.valcir.product_catalog.product.core.application.dto.commands;
 
 import java.util.UUID;
 

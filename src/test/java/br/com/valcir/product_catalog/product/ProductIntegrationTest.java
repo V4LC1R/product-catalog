@@ -4,8 +4,8 @@ import br.com.valcir.product_catalog.IntegrationTest;
 
 import br.com.valcir.product_catalog.factories.BrandFactory;
 
-import br.com.valcir.product_catalog.product.domain.models.Brand;
-import br.com.valcir.product_catalog.product.application.commands.CreateProductCommand;
+import br.com.valcir.product_catalog.product.core.domain.models.Brand;
+import br.com.valcir.product_catalog.product.core.application.dto.commands.CreateProductCommand;
 
 import br.com.valcir.product_catalog.product.presentation.resources.ProductResource;
 
