@@ -7,6 +7,7 @@ import software.amazon.awssdk.auth.credentials.AwsBasicCredentials;
 import software.amazon.awssdk.auth.credentials.StaticCredentialsProvider;
 import software.amazon.awssdk.regions.Region;
 import software.amazon.awssdk.services.s3.S3Client;
+import software.amazon.awssdk.services.s3.presigner.S3Presigner;
 
 import java.net.URI;
 
@@ -26,12 +27,25 @@ public class AwsS3Config {
 
     @Bean
     public S3Client client(){
-        AwsBasicCredentials credentials = AwsBasicCredentials.create(awsAccessKey,awsSecretKey);
+
         return S3Client
                 .builder()
                 .endpointOverride(URI.create(awsEndpoint))
                 .region(Region.of(awsRegion))
-                .credentialsProvider(StaticCredentialsProvider.create(credentials))
+                .credentialsProvider(StaticCredentialsProvider.create(credentials()))
                 .build();
     }
-}
+
+    @Bean
+    public S3Presigner presigner(){
+        return S3Presigner.builder()
+                .endpointOverride(URI.create(awsEndpoint))
+                .region(Region.of(awsRegion))
+                .credentialsProvider(StaticCredentialsProvider.create(credentials()))
+                .build();
+    }
+
+    private AwsBasicCredentials credentials(){
+        return AwsBasicCredentials.create(awsAccessKey,awsSecretKey);
+    }
+ }

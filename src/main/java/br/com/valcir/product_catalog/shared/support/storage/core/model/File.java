@@ -33,6 +33,24 @@ public class File {
         this.fileStatus=fileStatus;
     }
 
+    public static File create(
+            String originalName,
+            String mimeType,
+            Long size,
+            String kind,
+            UUID kindId
+    ) {
+        return new File(
+              null,
+                originalName,
+                mimeType,
+                size,
+                kind,
+                kindId,
+                FileStatus.TEMP
+        );
+    }
+
     public static File restore(
             UUID id,
             String originalName,
